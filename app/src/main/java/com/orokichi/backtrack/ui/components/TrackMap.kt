@@ -75,7 +75,8 @@ fun TrackMap(
             )
         }
 
-        var maxDistance = 1.0
+        // Keep very short routes visible instead of zooming them off the screen.
+        var maxDistance = 30.0
         track.points.forEach { point ->
             val (east, north) = GeoMath.toLocalMeters(
                 point.latitude,
