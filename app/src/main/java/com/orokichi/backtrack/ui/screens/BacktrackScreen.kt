@@ -56,6 +56,7 @@ fun BacktrackScreen(
 ) {
     val track by repository.track.collectAsStateWithLifecycle()
     val location by repository.currentLocation.collectAsStateWithLifecycle()
+    val isRecording by repository.isRecording.collectAsStateWithLifecycle()
     val settings by repository.settings.collectAsStateWithLifecycle()
     val waypoints by repository.waypoints.collectAsStateWithLifecycle()
     val selectedWaypointId by repository.selectedWaypointId.collectAsStateWithLifecycle()
@@ -217,11 +218,18 @@ fun BacktrackScreen(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            TextButton(onClick = { showDeleteDialog = true }) {
+            TextButton(
+                onClick = { if (!isRecording) showDeleteDialog = true },
+                enabled = !isRecording,
+            ) {
                 Text(
                     text = "削除",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.error,
+                    color = if (isRecording) {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    } else {
+                        MaterialTheme.colorScheme.error
+                    },
                 )
             }
         }
