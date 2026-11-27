@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">バックトレース</string>
+    <string name="notification_channel_name">経路の記録</string>
+    <string name="notification_channel_description">経路を記録している間の通知</string>
+    <string name="notification_title">経路を記録中</string>
+    <string name="notification_stop">記録を終了</string>
+</resources>
